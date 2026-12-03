@@ -1,0 +1,24 @@
+# Hasil uji · 2 Desember 2026, WIB
+Percobaan memakai WebKitGTK di Linux. Dua konteks warga berukuran 390 × 844 dan satu konteks admin berukuran 1360 × 900 dijalankan pada peladen loopback dengan penyimpanan di memori. Setiap konteks memiliki sesi dan penyimpanan sendiri. File PNG memuat seluruh tinggi halaman. Pengujian O01 dijalankan terpisah dari file HTML pada perangkat yang sama.
+ 
+| Kode | Langkah | Harapan | Hasil aktual | Bukti | Status |
+|---|---|---|---|---|---|
+| L01 | Tiga sesi independen. Warga mencoba membuka loket tertutup. | Server menolak pengajuan dan operasi khusus admin. | Pengajuan, buka sesi, dan baca panel ditolak pada server uji. | log-uji.json | Lulus |
+| L02 | Warga 1 dan 2 mengajukan surat dari konteks berbeda. | Masing-masing hanya melihat surat sendiri. | Nomor 01 kembali setelah refresh dan muncul di admin. Warga 2 hanya mendapat nomor 02. | log-uji.json | Lulus |
+| L03 | Admin memproses surat 01, lalu menutup penerimaan. | Warga melihat perubahan dan tetap dapat membaca. | Warga membaca Diproses. Kiriman baru ditolak setelah loket ditutup. | log-uji.json | Lulus |
+| L04 | Buka cadangan, unduh JSON dan dua CSV dari UI. | Cadangan dapat dibaca dan ekspor hanya memuat empat kolom bisnis. | Cadangan dua surat dapat diurai. CSV asli berisi dua surat dan empat judul sesuai kamus. | cadangan-A.json, surat-A.csv | Lulus |
+| L05 | Impor salinan beda status, refresh, coba alihkan dan tulis. | Jumlah sama, beda status menahan peralihan. Baca A tetap tersedia. | A = B = 2 baris. RW-00000001, status A Diproses, B Diterima. Peralihan, kirim, dan perubahan status ditolak. | 01-selisih-admin.png, 02-warga-saat-jeda.png | Lulus |
+| L06 | Impor CSV dengan nomor hilang. | Tampilkan nomor dan temuan. Tahan peralihan. | RW-00000001 ditandai hilang. Peralihan ditolak. | log-uji.json | Lulus |
+| L07 | Impor CSV dengan nomor tambahan. | Tampilkan nomor dan temuan. Tahan peralihan. | RW-99999999 ditandai tambahan. Peralihan ditolak. | log-uji.json | Lulus |
+| L08 | Impor CSV dengan nomor duplikat. | Tampilkan nomor dan temuan. Tahan peralihan. | RW-00000001 ditandai duplikat. Peralihan ditolak. | log-uji.json | Lulus |
+| L09 | Pilih CSV rusak dan kirim baris tak sah ke server uji. | Impor gagal tanpa mengubah A atau kandidat terakhir. | Header salah ditolak di browser. Isi tak sah ditolak server dan seluruh keadaan sama. | log-uji.json | Lulus |
+| L10 | Impor benar dua kali. Kirim dua permintaan alih pada revisi yang sama. | Jumlah stabil. Hanya satu peralihan berlaku. | B tetap dua baris. Satu permintaan berhasil, satu ditolak. Panel sesudah refresh menunjukkan B tertutup. | 03-siap-alih.png, log-uji.json | Lulus |
+| L11 | Muat ulang warga, buka kembali B, ajukan surat baru. | Nomor lama tetap, pemilik tetap terpisah, surat baru hanya masuk B. | Warga 1 melihat 01/Diproses dan 03/Diterima. Warga 2 hanya melihat 02 sebelum surat baru. A = 2, B = 3. | 04-antrean-B.png, 05-warga-di-B.png | Lulus |
+| L12 | Ulangi permintaan warga dengan kunci percobaan sama. | Satu nomor baru. | Dua respons mengembalikan 04. Jumlah B bertambah satu. | log-uji.json | Lulus |
+| L13 | Akhiri akses lalu mulai putaran baru. | Akses surat berhenti, admin masih melihat bukti sebelum putaran baru. | Warga menerima daftar kosong, kiriman ditolak. Empat surat B tampak pada admin sebelum reset. Putaran baru kosong dan ID lama ditolak. | log-uji.json | Lulus |
+| O01 | Buka HTML melalui file:// dan selesaikan dua peran serta migrasi. | Satu perangkat bisa mempresentasikan seluruh alur. | CSV salah ditahan, CSV asli lolos, tombol alih bekerja. Surat 01 tetap Diproses, surat 02 masuk B. | log-uji.json | Lulus |
+| D01 | Jalankan tests/kebijakan.sql di proyek Supabase khusus. | RLS mengisolasi data, fungsi admin menolak warga, peralihan memeriksa data. | Menunggu instalasi database proyek pemilik. | Skrip pengujian disertakan. | Belum diuji |
+| D02 | Dua browser masuk lewat URL Pages dan Supabase Auth. | Identitas anonim bertahan, admin terautentikasi dan perubahan lintas perangkat konsisten. | Belum ada URL Pages atau proyek Supabase terkonfigurasi. | Panduan publikasi dan skenario. | Belum diuji |
+| D03 | Ulangi demo pada HP dan laptop fisik, lalu putus akses publik. | Nomor lama tetap terbaca di B, surat baru masuk B, akses berakhir sesuai pilihan. | Perangkat fisik serta tujuan publikasi pemilik diperlukan. | Panduan demo dan penutupan. | Belum diuji |
+
+Dua permintaan HTTP lokal pada L10 dan L12 dikirim berbarengan dari dua thread. Hasil ini mengukur perilaku peladen uji JS. Penguncian PostgreSQL pada instalasi Supabase perlu diverifikasi tersendiri pada tahap deployment. L13 menggunakan server uji yang mempertahankan data sampai pergantian putaran. Pada desain Supabase, putaran terdahulu diarsipkan per ID. Cadangan contoh berisi data fiktif.

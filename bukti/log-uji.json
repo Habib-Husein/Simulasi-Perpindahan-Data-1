@@ -1,0 +1,114 @@
+[
+  {
+    "kode": "L01",
+    "langkah": "Tiga sesi independen. Warga mencoba membuka loket tertutup.",
+    "harapan": "Server menolak pengajuan dan operasi khusus admin.",
+    "hasil": "Pengajuan, buka sesi, dan baca panel ditolak pada server uji.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L02",
+    "langkah": "Warga 1 dan 2 mengajukan surat dari konteks berbeda.",
+    "harapan": "Masing-masing hanya melihat surat sendiri.",
+    "hasil": "Nomor 01 kembali setelah refresh dan muncul di admin. Warga 2 hanya mendapat nomor 02.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L03",
+    "langkah": "Admin memproses surat 01, lalu menutup penerimaan.",
+    "harapan": "Warga melihat perubahan dan tetap dapat membaca.",
+    "hasil": "Warga membaca Diproses. Kiriman baru ditolak setelah loket ditutup.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L04",
+    "langkah": "Buka cadangan, unduh JSON dan dua CSV dari UI.",
+    "harapan": "Cadangan dapat dibaca dan ekspor hanya memuat empat kolom bisnis.",
+    "hasil": "Cadangan dua surat dapat diurai. CSV asli berisi dua surat dan empat judul sesuai kamus.",
+    "bukti": "cadangan-A.json, surat-A.csv",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L05",
+    "langkah": "Impor salinan beda status, refresh, coba alihkan dan tulis.",
+    "harapan": "Jumlah sama, beda status menahan peralihan. Baca A tetap tersedia.",
+    "hasil": "A = B = 2 baris. RW-00000001, status A Diproses, B Diterima. Peralihan, kirim, dan perubahan status ditolak.",
+    "bukti": "01-selisih-admin.png, 02-warga-saat-jeda.png",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L06",
+    "langkah": "Impor CSV dengan nomor hilang.",
+    "harapan": "Tampilkan nomor dan temuan. Tahan peralihan.",
+    "hasil": "RW-00000001 ditandai hilang. Peralihan ditolak.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L07",
+    "langkah": "Impor CSV dengan nomor tambahan.",
+    "harapan": "Tampilkan nomor dan temuan. Tahan peralihan.",
+    "hasil": "RW-99999999 ditandai tambahan. Peralihan ditolak.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L08",
+    "langkah": "Impor CSV dengan nomor duplikat.",
+    "harapan": "Tampilkan nomor dan temuan. Tahan peralihan.",
+    "hasil": "RW-00000001 ditandai duplikat. Peralihan ditolak.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L09",
+    "langkah": "Pilih CSV rusak dan kirim baris tak sah ke server uji.",
+    "harapan": "Impor gagal tanpa mengubah A atau kandidat terakhir.",
+    "hasil": "Header salah ditolak di browser. Isi tak sah ditolak server dan seluruh keadaan sama.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L10",
+    "langkah": "Impor benar dua kali. Kirim dua permintaan alih pada revisi yang sama.",
+    "harapan": "Jumlah stabil. Hanya satu peralihan berlaku.",
+    "hasil": "B tetap dua baris. Satu permintaan berhasil, satu ditolak. Panel sesudah refresh menunjukkan B tertutup.",
+    "bukti": "03-siap-alih.png, log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L11",
+    "langkah": "Muat ulang warga, buka kembali B, ajukan surat baru.",
+    "harapan": "Nomor lama tetap, pemilik tetap terpisah, surat baru hanya masuk B.",
+    "hasil": "Warga 1 melihat 01/Diproses dan 03/Diterima. Warga 2 hanya melihat 02 sebelum surat baru. A = 2, B = 3.",
+    "bukti": "04-antrean-B.png, 05-warga-di-B.png",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L12",
+    "langkah": "Ulangi permintaan warga dengan kunci percobaan sama.",
+    "harapan": "Satu nomor baru.",
+    "hasil": "Dua respons mengembalikan 04. Jumlah B bertambah satu.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "L13",
+    "langkah": "Akhiri akses lalu mulai putaran baru.",
+    "harapan": "Akses surat berhenti, admin masih melihat bukti sebelum putaran baru.",
+    "hasil": "Warga menerima daftar kosong, kiriman ditolak. Empat surat B tampak pada admin sebelum reset. Putaran baru kosong dan ID lama ditolak.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  },
+  {
+    "kode": "O01",
+    "langkah": "Buka HTML melalui file:// dan selesaikan dua peran serta migrasi.",
+    "harapan": "Satu perangkat bisa mempresentasikan seluruh alur.",
+    "hasil": "CSV salah ditahan, CSV asli lolos, tombol alih bekerja. Surat 01 tetap Diproses, surat 02 masuk B.",
+    "bukti": "log-uji.json",
+    "status": "Lulus"
+  }
+]

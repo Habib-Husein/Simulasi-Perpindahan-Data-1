@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173e38">
+<title>Loket Ranuwangi · Pengajuan surat</title>
+<style>:root {
+  --ink:#182c29;
+  --green:#153f38;
+  --muted:#526861;
+  --line:#cbd5cb;
+  --paper:#faf9f3;
+  --pale:#edf0e5;
+  --gold:#e9b96c;
+  --serif:Georgia,'Times New Roman',serif;
+  font:16px/1.5 system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+}
+
+.wrap {
+  width:min(1140px,calc(100% - 64px));
+  margin-inline:auto;
+}
+
+.bar {
+  background:var(--green);
+  color:white;
+}
+
+.nav {
+  min-height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:#fff;
+  font:21px var(--serif);
+}
+
+.brand b {
+  font-weight:normal;
+}
+
+.mark {
+  display:grid;
+  place-items:center;
+  width:37px;
+  height:43px;
+  border:1px solid #aabea6;
+  border-radius:4px 4px 17px 17px;
+  font:italic 27px var(--serif);
+  color:#ecd3a4;
+}
+
+.nav nav {
+  display:flex;
+  gap:6px;
+}
+
+.nav nav a {
+  color:#f8f8ef;
+  font-size:14px;
+  font-weight:650;
+  padding:9px 15px;
+  border-radius:5px;
+  text-decoration:none;
+}
+
+.nav nav a[aria-current=page] {
+  background:#31584f;
+}
+
+.band {
+  background:#e6eada;
+  color:#31463c;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+
+.band .wrap {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:38px;
+  gap:12px;
+}
+
+.band button {
+  font:inherit;
+  padding:2px 7px;
+  min-height:27px;
+}
+
+main {
+  padding:32px 0 14px;
+  min-height:65vh;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:#e6eddf;
+  border:1px solid #c1cdbb;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:32px 44px;
+  gap:20px;
+}
+
+.hero h1,.head h1 {
+  font:500 clamp(2.45rem,5vw,4.4rem)/1.04 var(--serif);
+  letter-spacing:-.05em;
+  margin:10px 0 12px;
+}
+
+.hero p,.head p {
+  color:#40564f;
+  margin:0;
+  max-width:60ch;
+}
+
+.kicker {
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:#466157;
+}
+
+.art {
+  flex:0 0 190px;
+  position:relative;
+  height:148px;
+  pointer-events:none;
+}
+
+.slip {
+  position:absolute;
+  width:111px;
+  height:127px;
+  right:43px;
+  top:11px;
+  transform:rotate(-9deg);
+  border:1px solid #78978a;
+  background:repeating-linear-gradient(#f9f8eb 0 12px,#b8c9b8 12px 13px);
+  box-shadow:8px 6px 0 #c6d5c2;
+}
+
+.slip:before {
+  content:"";
+  position:absolute;
+  inset:0 0 55%;
+  background:#f9f8eb;
+  border-bottom:2px solid #779084;
+}
+
+.slip:after {
+  content:"R";
+  position:absolute;
+  right:-28px;
+  bottom:4px;
+  width:58px;
+  height:58px;
+  display:grid;
+  place-items:center;
+  border:4px double #82612e;
+  background:#f2d8a4;
+  color:#775831;
+  border-radius:50%;
+  font:italic 38px var(--serif);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);
+  gap:22px;
+  align-items:start;
+  margin:24px 0;
+}
+
+.panel {
+  min-width:0;
+  background:#fffefa;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:22px 26px;
+}
+
+.panel+.panel.stack {
+  margin-top:18px;
+}
+
+.panel h2,.section h2 {
+  margin:0 0 5px;
+  font:500 1.65rem/1.14 var(--serif);
+  letter-spacing:-.025em;
+}
+
+.panel h3 {
+  font-size:1.02rem;
+  margin:18px 0 5px;
+}
+
+.panel p {
+  margin:.4rem 0 1rem;
+}
+
+.muted,small {
+  color:var(--muted);
+}
+
+small {
+  font-size:.84rem;
+}
+
+.row,.actions,.head,.between {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.between,.head {
+  justify-content:space-between;
+}
+
+.head {
+  margin:0 0 22px;
+}
+
+.head h1 {
+  font-size:clamp(2.5rem,5vw,3.8rem);
+}
+
+.actions {
+  margin:14px 0 0;
+}
+
+button,.pick {
+  border:1px solid #adc0b3;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:6px;
+  padding:9px 14px;
+  font:650 .9rem/1.25 system-ui,sans-serif;
+  min-height:40px;
+  background:#fffefa;
+  color:var(--green);
+  cursor:pointer;
+}
+
+button:hover,.pick:hover {
+  background:#edf2e9;
+}
+
+.primary {
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
+}
+
+.primary:hover {
+  background:#26554b;
+}
+
+.danger {
+  color:#863c2b;
+  border-color:#c7aa9e;
+}
+
+button:disabled {
+  opacity:.52;
+  cursor:default;
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible {
+  outline:3px solid #bd7c22;
+  outline-offset:3px;
+}
+
+label.field {
+  display:block;
+  font-weight:650;
+  font-size:.91rem;
+  margin:16px 0 6px;
+}
+
+input,select {
+  border:1px solid #9caf9f;
+  background:white;
+  color:var(--ink);
+  font:inherit;
+  border-radius:5px;
+  padding:10px;
+  width:100%;
+}
+
+input[type=file] {
+  font-size:.9rem;
+}
+
+fieldset {
+  border:0;
+  padding:0;
+  margin:14px 0;
+}
+
+legend {
+  font-weight:650;
+  margin-bottom:6px;
+}
+
+.choice {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  margin-bottom:6px;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.choice:has(input:checked) {
+  border-color:#537d69;
+  background:#edf3e8;
+}
+
+.choice input {
+  width:17px;
+  height:17px;
+  accent-color:var(--green);
+}
+
+.pill {
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:20px;
+  background:#e3edde;
+  color:#28553e;
+  font-size:.78rem;
+  font-weight:720;
+}
+
+.pill.amber {
+  background:#f8e7c8;
+  color:#6c4a18;
+}
+
+.pill.grey {
+  background:#e7eae4;
+  color:#425249;
+}
+
+.statusbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+  margin-top:18px;
+}
+
+.receipt {
+  padding:14px 0;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center;
+}
+
+.receipt strong,.mono,code {
+  font-family:ui-monospace,Consolas,monospace;
+}
+
+.receipt span,.receipt small {
+  display:block;
+}
+
+.empty {
+  padding:23px 15px;
+  background:#f3f4ec;
+  border:1px dashed #c3cfc1;
+  border-radius:6px;
+  text-align:center;
+  color:var(--muted);
+  margin-top:16px;
+}
+
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border:1px solid #bdcbbd;
+  border-radius:8px;
+  background:#e8eedf;
+  margin:14px 0 20px;
+}
+
+.metric {
+  padding:14px 20px;
+}
+
+.metric+.metric {
+  border-left:1px solid #bdcbbd;
+}
+
+.metric span {
+  display:block;
+  color:#496252;
+  font-size:.83rem;
+}
+
+.metric strong {
+  font:500 25px var(--serif);
+}
+
+.note,.warning,.good {
+  padding:12px 15px;
+  border-left:3px solid #779382;
+  background:#eef2e9;
+  margin:14px 0;
+}
+
+.warning {
+  background:#fbefdb;
+  border-color:#ad6c35;
+}
+
+.good {
+  background:#e8f0e4;
+  border-color:#57865e;
+}
+
+.tablewrap {
+  overflow:auto;
+  margin-top:12px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:.88rem;
+}
+
+th,td {
+  border-bottom:1px solid var(--line);
+  padding:9px 8px;
+  text-align:left;
+  vertical-align:top;
+}
+
+th {
+  background:#eff2e9;
+  color:#3d574c;
+  font-size:.8rem;
+}
+
+.workdesk {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:18px;
+  align-items:start;
+}
+
+.workdesk>.panel {
+  height:100%;
+}
+
+details {
+  margin:13px 0;
+}
+
+summary {
+  cursor:pointer;
+  font-weight:650;
+  color:var(--green);
+}
+
+pre {
+  overflow:auto;
+  max-height:225px;
+  background:#edf2eb;
+  font:.8rem/1.5 ui-monospace,monospace;
+  padding:10px;
+}
+
+.full {
+  grid-column:1 / -1;
+}
+
+.gap {
+  margin-top:16px;
+}
+
+.login {
+  max-width:535px;
+  margin:25px auto;
+}
+
+.login h1 {
+  font:500 2.4rem var(--serif);
+  margin:0;
+}
+
+.login button {
+  margin-top:16px;
+}
+
+#pesan:empty {
+  display:none;
+}
+
+#pesan:not(:empty) {
+  position:fixed;
+  bottom:14px;
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:calc(100% - 28px);
+  z-index:3;
+  background:#193e35;
+  color:white;
+  box-shadow:0 3px 18px #12241e35;
+  padding:12px 20px;
+  border-radius:7px;
+  margin:0;
+}
+
+#pesan.err {
+  background:#753e30;
+}
+
+footer {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:20px 0 30px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.82rem;
+}
+
+.bare {
+  padding:5px 9px;
+  min-height:32px;
+}
+
+.aside {
+  font-size:.87rem;
+}
+
+.fit {
+  width:100%;
+}
+
+.read {
+  max-height:340px;
+  overflow:auto;
+}
+
+@media(max-width:800px) {
+  .wrap {
+    width:calc(100% - 36px);
+  }
+
+  .hero {
+    padding:26px;
+  }
+
+  .grid,.workdesk {
+    grid-template-columns:1fr;
+  }
+
+  .art {
+    flex-basis:130px;
+  }
+
+  .slip {
+    right:25px;
+  }
+
+  .workdesk>.panel {
+    height:auto;
+  }
+
+}
+
+@media(max-width:535px) {
+  .wrap {
+    width:calc(100% - 28px);
+  }
+
+  .nav {
+    min-height:65px;
+    gap:5px;
+  }
+
+  .brand {
+    font-size:16px;
+    gap:7px;
+  }
+
+  .brand span:last-child {
+    max-width:80px;
+    line-height:1.08;
+  }
+
+  .mark {
+    width:28px;
+    height:33px;
+    font-size:21px;
+  }
+
+  .nav nav {
+    gap:0;
+  }
+
+  .nav nav a {
+    font-size:12px;
+    padding:8px;
+  }
+
+  .hero {
+    padding:21px;
+  }
+
+  .hero h1 {
+    font-size:2.65rem;
+  }
+
+  .art {
+    display:none;
+  }
+
+  .panel {
+    padding:18px;
+  }
+
+  .grid {
+    margin-top:14px;
+    gap:14px;
+  }
+
+  main {
+    padding-top:18px;
+  }
+
+  .band .wrap {
+    font-size:11px;
+    line-height:1.3;
+    padding:5px 0;
+  }
+
+  .metric {
+    padding:10px;
+  }
+
+  .metric strong {
+    font-size:20px;
+  }
+
+  .head {
+    gap:15px;
+  }
+
+  .receipt {
+    align-items:flex-start;
+  }
+
+  footer {
+    font-size:.74rem;
+  }
+
+  .kicker {
+    font-size:10px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap nav"><a class="brand" href="#warga"><span class="mark" aria-hidden="true">R</span><span>Kelurahan <b>Ranuwangi</b></span></a>
+<nav aria-label="Pilih ruang"><a href="#warga" id="nav-warga">Loket warga</a><a href="#admin" id="nav-admin">Ruang admin</a></nav></div></header>
+<div id="mode"></div>
+<main class="wrap" id="utama" tabindex="-1"><p>Memuat loket…</p></main>
+<div class="wrap"><p id="pesan" role="status" aria-live="polite"></p></div>
+<footer class="wrap"><span>Kelurahan Ranuwangi</span><span>Simulasi akademik · Kelompok 4</span></footer>
+<script>
+// Kamus yang sama dipakai oleh formulir, pembaca CSV dan simulasi lokal.
+globalThis.PIK = {
+  kolom: ['nomor','jenis','status','dibuat_utc'],
+  jenis: ['Domisili','Pengantar usaha','Keterangan kegiatan'],
+  status: ['Diterima','Diproses']
+};
+PIK.id = () => crypto.randomUUID();
+PIK.periksa = function(baris) {
+  const k = PIK.kolom;
+  if (!baris || Object.keys(baris).length !== k.length || k.some(x => typeof baris[x] !== 'string')
+    || !/^RW-[0-9]{8}$/.test(baris.nomor) || !PIK.jenis.includes(baris.jenis)
+    || !PIK.status.includes(baris.status) || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(baris.dibuat_utc))
+    throw Error('Nomor, jenis, status, atau waktu tidak sesuai kamus CSV.');
+  const d = new Date(baris.dibuat_utc);
+  if (!Number.isFinite(d.getTime()) || d.toISOString().replace('.000Z','Z') !== baris.dibuat_utc)
+    throw Error('Tanggal pada CSV tidak sah.');
+};
+PIK.csv = function(rows) {
+  const esc = x => '"' + x.replaceAll('"','""') + '"';
+  return [PIK.kolom.join(','), ...rows.map(r=>PIK.kolom.map(k=>esc(r[k])).join(','))].join('\r\n')+'\r\n';
+};
+PIK.bacaCSV = function(teks) {
+  if (teks.length > 200000) throw Error('Berkas melampaui 200 KB.');
+  const lines = teks.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n').replace(/\n$/,'').split('\n');
+  if (lines.length > 601) throw Error('Batas impor 600 baris.');
+  // Nilai pada kamus ini satu baris. Koma dan tanda kutip mengikuti aturan CSV.
+  const pecah = line => {
+    if (!/^(?:"(?:[^"]|"")*"|[^",\r\n]*)(?:,(?:"(?:[^"]|"")*"|[^",\r\n]*))*$/.test(line))
+      throw Error('Tanda kutip pada CSV tidak berpasangan.');
+    return Array.from((line+',').matchAll(/("(?:[^"]|"")*"|[^",]*),/g), m =>
+      m[1].startsWith('"') ? m[1].slice(1,-1).replaceAll('""','"') : m[1]);
+  };
+  if (JSON.stringify(pecah(lines.shift()))!==JSON.stringify(PIK.kolom)) throw Error('Judul atau urutan kolom CSV keliru.');
+  return lines.map((line,i)=>{
+    try {
+      const nilai = pecah(line);
+      if (nilai.length!==4) throw Error('Diperlukan empat kolom.');
+      const r = Object.fromEntries(PIK.kolom.map((k,j)=>[k,nilai[j]]));
+      PIK.periksa(r); return r;
+    } catch(err) { throw Error('Baris '+(i+2)+'. '+err.message); }
+  });
+};
+
+</script>
+<script>
+// Model latihan. Digunakan di satu berkas offline dan di peladen uji lokal.
+// Implementasi server publik menggunakan transaksi PostgreSQL di sql/01-skema.sql.
+globalThis.Model = {
+  baru() { return {putaran: PIK.id(),sumber:'A',fase:'tertutup',revisi:0,diimpor:false,
+    a:[],b:[],peta:{},cadangan:null,urut:0}; },
+  beda(a,b) {
+    const hasil = [], asal = new Map(a.map(x=>[x.nomor,x])), calon = new Map();
+    for(const x of b) { if(!calon.has(x.nomor)) calon.set(x.nomor,[]); calon.get(x.nomor).push(x); }
+    for(const nomor of new Set([...asal.keys(),...calon.keys()])) {
+      const s = asal.get(nomor), c = calon.get(nomor) || [];
+      const catat = (kolom,a,b)=>hasil.push({nomor,kolom,a,b});
+      if(!s) catat('tambahan','—','ada');
+      if(!c.length) catat('hilang','ada','—');
+      if(c.length>1) catat('duplikat',s?'1':'0',String(c.length));
+      if(s && c.length===1) for(const kol of PIK.kolom.slice(1)) {
+        if(s[kol]!==c[0][kol]) catat(kol,s[kol],c[0][kol]);
+      }
+    }
+    return hasil.sort((x,y)=>x.nomor.localeCompare(y.nomor)||x.kolom.localeCompare(y.kolom));
+  },
+  lihat(s, user, admin) {
+    const rows = [...s[s.sumber.toLowerCase()]].sort((a,b)=>b.nomor.localeCompare(a.nomor));
+    const surat = admin ? rows : rows.filter(x=>s.fase!=='berakhir' && s.peta[x.nomor]?.uid===user);
+    const v = {putaran:s.putaran, sumber:s.sumber, fase:s.fase, surat};
+    if(admin) Object.assign(v,{revisi:s.revisi,diimpor:s.diimpor,cadangan:s.cadangan,
+      jumlah_a:s.a.length,jumlah_b:s.b.length,beda:s.diimpor && s.fase==='migrasi' ? Model.beda(s.a,s.b):[]});
+    return v;
+  },
+  kirim(s, user, arg) {
+    if(s.putaran!==arg.p_putaran || s.fase==='berakhir') throw Error('Sesi telah berakhir. Muat ulang loket.');
+    const lama = Object.keys(s.peta).find(n=>s.peta[n].uid===user && s.peta[n].kunci===arg.p_kunci);
+    if(lama) return lama;
+    if(s.fase!=='terbuka') throw Error('Pengajuan sedang ditutup.');
+    if(!PIK.jenis.includes(arg.p_jenis) || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(arg.p_kunci)) throw Error('Jenis atau permintaan tidak sah.');
+    if(Object.keys(s.peta).length>=500) throw Error('Kuota 500 surat untuk putaran ini telah tercapai.');
+    const nomor = 'RW-'+String(++s.urut).padStart(8,'0');
+    s.peta[nomor]={uid:user,kunci:arg.p_kunci};
+    s[s.sumber.toLowerCase()].push({nomor,jenis:arg.p_jenis,status:'Diterima',dibuat_utc:new Date().toISOString().replace(/\.\d{3}Z$/,'Z')});
+    return nomor;
+  },
+  kelola(s, {p_aksi:aksi,p_revisi:rev,p_arg:arg={}}) {
+    if(rev!==s.revisi) throw Error('Keadaan sudah berubah. Muat ulang panel.');
+    const biasa = ['tertutup','terbuka'].includes(s.fase);
+    if(aksi==='buka' && s.fase==='tertutup') s.fase='terbuka';
+    else if(aksi==='tutup' && s.fase==='terbuka') s.fase='tertutup';
+    else if(aksi==='proses' && biasa) {
+      const r=s[s.sumber.toLowerCase()].find(x=>x.nomor===arg.nomor && x.status==='Diterima');
+      if(!r) throw Error('Surat tidak tersedia untuk diproses.'); r.status='Diproses';
+    } else if(aksi==='mulai' && s.sumber==='A' && biasa) {
+      if(!s.a.length) throw Error('Ajukan minimal satu surat untuk percobaan.');
+      s.cadangan={putaran:s.putaran,waktu:new Date().toISOString(),surat:structuredClone(s.a)};
+      s.fase='migrasi'; s.diimpor=false;
+    } else if(aksi==='impor' && s.fase==='migrasi') {
+      if(!Array.isArray(arg.surat) || arg.surat.length>600) throw Error('Batas impor 600 baris.');
+      arg.surat.forEach(PIK.periksa); s.b=structuredClone(arg.surat); s.diimpor=true;
+    } else if(aksi==='alihkan' && s.fase==='migrasi' && s.diimpor) {
+      if(Model.beda(s.a,s.b).length) throw Error('Peralihan ditahan karena data berbeda.');
+      s.sumber='B'; s.fase='tertutup';
+    } else if(aksi==='akhiri' && s.fase!=='berakhir') s.fase='berakhir';
+    else if(aksi==='ulang' && s.fase==='berakhir') {
+      const urut=s.urut; Object.assign(s,Model.baru(),{revisi:rev,urut});
+    } else throw Error('Tindakan tidak tersedia pada tahap ini.');
+    s.revisi++;
+  }
+};
+
+</script>
+<script>
+globalThis.API = (function(){
+  const key='pik-ranuwangi-offline-v1';
+  function baca(){return JSON.parse(localStorage.getItem(key)||'null')||Model.baru();}
+  return {offline:true,adaAdmin:()=>true,masuk:async()=>{},keluar:async()=>{},
+    async rpc(n,arg={},role='warga'){
+      const s=baca(),user='latihan-'+(sessionStorage.getItem(key+'-warga')||'1'); let hasil;
+      if(n==='pik_view') hasil=Model.lihat(s,user,false);
+      else if(role==='admin' && n==='pik_admin_view') hasil=Model.lihat(s,user,true);
+      else if(n==='pik_submit') hasil=Model.kirim(s,user,arg);
+      else if(role==='admin' && n==='pik_manage') Model.kelola(s,arg);
+      else throw Error('Akses khusus admin.');
+      localStorage.setItem(key,JSON.stringify(s)); return hasil;
+    },
+    warga:()=>sessionStorage.getItem(key+'-warga')||'1',
+    ganti(i){sessionStorage.setItem(key+'-warga',i);}
+  };
+})();
+
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), main=el('utama');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const admin=()=>location.hash==='#admin';
+const btn=(id,label,style='',disabled=false)=>`<button type="button" data-do="${id}" class="${style}" ${disabled?'disabled':''}>${label}</button>`;
+const tahap={terbuka:'Terbuka',tertutup:'Tertutup',migrasi:'Sedang migrasi',berakhir:'Sesi berakhir'};
+const petunjuk={terbuka:'Pilih jenis surat fiktif. Nomor pengajuan akan tersimpan di browser ini.',tertutup:'Pengajuan baru sedang ditutup. Surat yang sudah diajukan tetap dapat dicek.',migrasi:'Pengajuan dan perubahan status dijeda. Anda tetap bisa mengecek surat melalui Sistem A.',berakhir:'Akses surat untuk sesi ini telah berakhir.'};
+const pill=(s,warna='')=>`<span class="pill ${warna}">${esc(s)}</span>`;
+const waktu=s=>new Intl.DateTimeFormat('id-ID',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Jakarta'}).format(new Date(s))+' WIB';
+let state=null, busy=false, serial=0, timer, selected='Domisili';
+function pesan(teks='',err=false){clearTimeout(timer);el('pesan').className=err?'err':'';el('pesan').textContent=teks; if(teks)timer=setTimeout(()=>pesan(),err?12500:6500);}
+function unduh(name,data,type){
+  const url=URL.createObjectURL(new Blob([data],{type})), link=document.createElement('a');
+  link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),2500);
+}
+function mode(){
+  el('nav-warga').setAttribute('aria-current',admin()?'false':'page');
+  el('nav-admin').setAttribute('aria-current',admin()?'page':'false');
+  if(API.offline) el('mode').innerHTML=`<div class="band"><div class="wrap"><span><b>Latihan offline</b> · Satu perangkat</span>${!admin()?btn('ganti','Warga '+API.warga()+' · Ganti'):'<span>Peran admin simulasi</span>'}</div></div>`;
+}
+function warga(s){
+  const buka=s.fase==='terbuka', ended=s.fase==='berakhir';
+  const daftar=s.surat.map(x=>`<div class="receipt"><div><strong>${esc(x.nomor)}</strong><span>Surat ${esc(x.jenis.toLowerCase())}</span><small>${waktu(x.dibuat_utc)}</small></div>${pill(x.status,x.status==='Diproses'?'amber':'grey')}</div>`).join('');
+  return `<section class="hero"><div><span class="kicker">Pelayanan administrasi</span><h1>Loket surat warga</h1><p>${petunjuk[s.fase]}</p><div class="statusbar">${pill('Loket · '+tahap[s.fase],buka?'':'amber')}${ended?'':'<small>Sumber layanan · Sistem '+s.sumber+'</small>'}</div></div><div class="art" aria-hidden="true"><div class="slip"></div></div></section>
+  <div class="grid"><section class="panel"><h2>Ajukan surat</h2><p class="muted">Seluruh pengajuan dalam kegiatan ini bersifat fiktif.</p>
+  ${buka?`<form id="kirim"><fieldset><legend>Jenis surat</legend>${PIK.jenis.map(j=>`<label class="choice"><input type="radio" name="jenis" value="${j}" ${j===selected?'checked':''}>Surat ${j.toLowerCase()}</label>`).join('')}</fieldset><button class="primary fit">Ajukan surat</button></form>`:`<div class="note">${ended?'Sesi demonstrasi sudah ditutup.':s.fase==='migrasi'?'Loket dibuka kembali setelah admin menyelesaikan migrasi.':'Menunggu admin membuka pengajuan.'}</div>`}</section>
+  <section class="panel"><div class="between"><h2>Surat saya</h2>${btn('refresh','Cek ulang','bare')}</div><p class="muted">Gunakan browser yang sama untuk melihat status terbaru.</p>${ended?'<div class="empty">Akses pengajuan telah ditutup.</div>':daftar||'<div class="empty">Belum ada pengajuan dari sesi ini.</div>'}</section></div>`;
+}
+function login(){return `<section class="panel login"><span class="kicker">Kelurahan Ranuwangi</span><h1>Masuk ruang admin</h1><p class="muted">Gunakan akun petugas yang ditetapkan pemilik proyek.</p><form id="login"><label class="field" for="email">Email admin</label><input id="email" type="email" autocomplete="username" required><label class="field" for="sandi">Kata sandi</label><input id="sandi" type="password" autocomplete="current-password" required><button class="primary">Masuk</button></form></section>`;}
+function antrean(s,biasa){
+  return s.surat.length?`<div class="read">${s.surat.map(r=>`<div class="receipt"><div><strong>${esc(r.nomor)}</strong><span>Surat ${esc(r.jenis.toLowerCase())}</span><small>${waktu(r.dibuat_utc)}</small></div><div>${pill(r.status,r.status==='Diproses'?'amber':'grey')}${biasa && r.status==='Diterima'?` <button class="bare" data-process="${esc(r.nomor)}">Proses</button>`:''}</div></div>`).join('')}</div>`:'<div class="empty">Antrean kosong. Buka pengajuan lalu gunakan loket warga.</div>';
+}
+function migrasi(s){
+  const b=s.cadangan;
+  const bukti=b?`<details><summary>Periksa cadangan A · ${b.surat.length} surat</summary><p class="aside">Disimpan ${waktu(b.waktu)}. Pratinjau memuat kolom bisnis.</p><pre>${esc(JSON.stringify(b.surat,null,2))}</pre>${btn('backup','Unduh cadangan JSON')}</details>`:'';
+  if(s.fase!=='migrasi')return `<h2>Migrasi antarvendor</h2>${s.sumber==='B'?'<div class="good">Sistem B sudah melayani pencarian surat.</div>':s.fase==='berakhir'?'<p>Sesi telah diakhiri.</p>':'<p class="muted">Mulai setelah ada surat di A. Server akan menjeda penulisan dan menyimpan cadangan.</p>'+btn('mulai','Mulai migrasi','',!s.surat.length)}${bukti}`;
+  return `<h2>Pindahkan data ke B</h2><p class="muted">Warga masih membaca A selama pemeriksaan berlangsung.</p>${bukti}
+  <h3>1. Ekspor surat dari A</h3><div class="actions">${btn('csv','Unduh CSV asli')}${btn('contoh','Unduh CSV beda status')}</div>
+  <h3>2. Impor berkas pilihan</h3><form id="impor"><label class="field" for="berkas">Berkas CSV</label><input id="berkas" type="file" accept=".csv,text/csv" required><div class="actions"><button class="primary">Impor ke B</button></div></form>`;
+}
+function verifikasi(s){
+  if(s.fase!=='migrasi')return '';
+  const rows=s.beda.map(x=>`<tr><td class="mono">${esc(x.nomor)}</td><td>${esc(x.kolom)}</td><td>${esc(x.a)}</td><td>${esc(x.b)}</td></tr>`).join('');
+  return `<section class="panel full"><div class="between"><h2>3. Periksa dan alihkan</h2><small>Sistem A · ${s.jumlah_a} surat &nbsp; / &nbsp; Sistem B · ${s.jumlah_b} baris</small></div>${!s.diimpor?'<div class="note">Menunggu berkas pertama untuk diperiksa.</div>':rows?`<div class="warning"><b>Peralihan ditahan.</b> Ada ${s.beda.length} perbedaan. Periksa baris berikut lalu impor CSV yang benar.</div><div class="tablewrap"><table><thead><tr><th>Nomor</th><th>Kolom / temuan</th><th>Nilai A</th><th>Nilai B</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="good"><b>Seluruh data cocok.</b> Nomor, jenis, status dan waktu sama. Layanan siap dialihkan.</div>'}<div class="actions">${btn('alihkan','Alihkan layanan ke B','primary',!s.diimpor||!!rows)}</div></section>`;
+}
+function panel(s){
+  const biasa=['terbuka','tertutup'].includes(s.fase);
+  return `<div class="head"><div><span class="kicker">Ruang admin</span><h1>Meja kendali</h1><p>Kelola pengajuan dan periksa hasil perpindahan data.</p></div><div class="row">${btn('refresh','Muat ulang')}${API.offline?'':btn('logout','Keluar','bare')}</div></div>
+  <div class="metrics"><div class="metric"><span>Sumber layanan</span><strong>Sistem ${s.sumber}</strong></div><div class="metric"><span>Penerimaan</span><strong>${tahap[s.fase]}</strong></div><div class="metric"><span>Surat aktif</span><strong>${s.surat.length}</strong></div></div>
+  <div class="workdesk"><section class="panel"><h2>Antrean pengajuan</h2><div class="between"><p class="muted">Surat yang tercatat di Sistem ${s.sumber}.</p>${biasa?btn(s.fase==='terbuka'?'tutup':'buka',s.fase==='terbuka'?'Tutup pengajuan':'Buka pengajuan',s.fase==='terbuka'?'bare':'primary'):''}</div>${antrean(s,biasa)}</section>
+  <section class="panel">${migrasi(s)}</section>${verifikasi(s)}</div>
+  <details class="panel gap"><summary>Penutupan dan putaran demo</summary>${s.fase==='berakhir'?'<p>Putaran berikutnya dimulai di A dengan antrean kosong.</p>'+btn('ulang','Mulai putaran baru'):'<p>Tutup pengajuan untuk menahan surat baru saja. Akhiri akses warga untuk menghentikan pengajuan dan pengecekan. Bukti tetap tersedia bagi admin.</p>'+btn('akhiri','Akhiri akses warga','danger')}</details>`;
+}
+async function muat(){
+  const token=++serial, isAdmin=admin();mode();
+  if(isAdmin && !API.adaAdmin()){state=null;main.innerHTML=login();return;}
+  const s=await API.rpc(isAdmin?'pik_admin_view':'pik_view',{},isAdmin?'admin':'warga');
+  if(token!==serial)return;
+  state=s;main.innerHTML=isAdmin?panel(s):warga(s);
+}
+function gagal(err){
+  pesan(err.message,true);
+  if(!state && !(admin() && !API.adaAdmin())) main.innerHTML='<section class="panel"><h2>Loket belum tersambung</h2><p>'+esc(err.message)+'</p>'+btn('refresh','Coba lagi')+(admin()?btn('logout','Keluar'):'')+'</section>';
+}
+async function kerja(fn){
+  if(busy)return;busy=true; main.setAttribute('aria-busy','true');pesan();
+  try{await fn();}catch(e){gagal(e);}finally{busy=false;main.removeAttribute('aria-busy');}
+}
+async function atur(aksi,arg={}){
+  const revisi=state.revisi;
+  try{await API.rpc('pik_manage',{p_aksi:aksi,p_revisi:revisi,p_arg:arg},'admin');}
+  catch(e){await muat();throw e;}
+  await muat();
+  const msg={buka:'Pengajuan dibuka.',tutup:'Pengajuan baru ditutup.',proses:'Status diubah menjadi Diproses.',mulai:'Cadangan A tersimpan. Penulisan dijeda.',impor:'Berkas diimpor. Hasil pemeriksaan tersedia.',alihkan:'Layanan beralih ke Sistem B.',akhiri:'Akses warga berakhir.',ulang:'Putaran baru tersedia.'};
+  pesan(msg[aksi]);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-do],button[data-process]');if(!b||b.disabled)return;
+  kerja(async()=>{
+    if(b.dataset.process){await atur('proses',{nomor:b.dataset.process});return;}
+    const a=b.dataset.do;
+    if(a==='refresh'){await muat();pesan('Tampilan sudah diperbarui.');}
+    else if(a==='ganti'){API.ganti(API.warga()==='1'?'2':'1');await muat();}
+    else if(a==='logout'){try{await API.keluar();}finally{await muat();}}
+    else if(a==='backup')unduh('cadangan-A.json',JSON.stringify(state.cadangan,null,2),'application/json');
+    else if(['contoh','csv'].includes(a)){
+      const rows=structuredClone(state.cadangan.surat);
+      if(a==='contoh'){
+        // Selalu ubah surat pertama yang diterbitkan, apa pun urutan ekspor.
+        const pertama=rows.reduce((lama,berikut)=>lama.nomor<berikut.nomor?lama:berikut);
+        pertama.status=pertama.status==='Diterima'?'Diproses':'Diterima';
+      }
+      unduh(a==='contoh'?'uji-beda-status.csv':'surat-A.csv',PIK.csv(rows),'text/csv;charset=utf-8');
+    } else {
+      const konfirm={akhiri:'Akhiri seluruh akses warga pada putaran ini?',ulang:'Mulai putaran baru dengan antrean kosong?',alihkan:'Alihkan pembacaan surat ke Sistem B? Pengajuan tetap tertutup sampai dibuka kembali.'};
+      if(!konfirm[a] || confirm(konfirm[a])) await atur(a);
+    }
+  });
+});
+document.addEventListener('change',e=>{if(e.target.name==='jenis')selected=e.target.value;});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  kerja(async()=>{
+    if(e.target.id==='login'){await API.masuk(el('email').value,el('sandi').value);await muat();return;}
+    if(e.target.id==='impor'){
+      const f=el('berkas').files[0];if(!f)throw Error('Pilih berkas CSV terlebih dahulu.');
+      if(f.size>200000)throw Error('Ukuran maksimum 200 KB.');
+      const surat=PIK.bacaCSV(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()));
+      await atur('impor',{surat});return;
+    }
+    if(e.target.id==='kirim'){
+      const jenis=new FormData(e.target).get('jenis'),putaran=state.putaran;
+      const key='pik-pending:'+putaran+':'+(API.offline?API.warga():'web')+':'+jenis;
+      const kunci=sessionStorage.getItem(key)||PIK.id();
+      sessionStorage.setItem(key,kunci);
+      const n=await API.rpc('pik_submit',{p_jenis:jenis,p_putaran:putaran,p_kunci:kunci});
+      sessionStorage.removeItem(key);await muat();pesan('Pengajuan diterima · '+n);
+    }
+  });
+});
+window.addEventListener('hashchange',()=>{state=null;main.textContent='Memuat…';pesan();muat().catch(gagal);});
+muat().catch(gagal);
+
+</script>
+</body></html>
